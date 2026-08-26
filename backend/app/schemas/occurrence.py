@@ -27,7 +27,7 @@ class OccurrenceBase(BaseModel):
 
 
 class OccurrenceCreate(OccurrenceBase):
-    pass
+    category_id: int
 
 
 class OccurrenceRead(OccurrenceBase):

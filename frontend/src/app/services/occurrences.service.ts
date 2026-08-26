@@ -20,7 +20,7 @@ export interface OccurrenceCreate {
   date: string;
   employee_id: number;
   file_id?: number;
-  category_id?: number;
+  category_id: number;
 }
 
 @Injectable({

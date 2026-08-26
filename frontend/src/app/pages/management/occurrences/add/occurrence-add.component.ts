@@ -34,12 +34,14 @@ export class OccurrenceAddComponent implements OnInit {
   error = '';
   success = false;
 
-  form: OccurrenceCreate = {
+  form: Omit<OccurrenceCreate, 'category_id' > & {
+    category_id: number | null;
+  } = {
     title: '',
     description: '',
     date: '',
     employee_id: 0,
-    category_id: undefined,
+    category_id: null,
   };
 
   constructor(
@@ -89,7 +91,8 @@ export class OccurrenceAddComponent implements OnInit {
     if (
       !this.form.title.trim() ||
       !this.form.date ||
-      !this.form.employee_id
+      !this.form.employee_id ||
+      !this.form.category_id === null
     ) {
       this.error = 'Preencha os campos obrigatórios.';
       return;
@@ -98,10 +101,12 @@ export class OccurrenceAddComponent implements OnInit {
     this.loading = true;
 
     const payload: OccurrenceCreate = {
-      ...this.form,
       title: this.form.title.trim(),
       description: this.form.description?.trim() || undefined,
       status: 'Created',
+      date: this.form.date,
+      employee_id: this.form.employee_id,
+      category_id: this.form.category_id!,
     };
 
     this.occurrencesService.create(payload).subscribe({

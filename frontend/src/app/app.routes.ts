@@ -37,7 +37,7 @@ export const routes: Routes = [
         component: ManagementComponent,
         canActivate: [adminGuard],
         children: [
-          { path: '', redirectTo: 'departments', pathMatch: 'full' },
+          { path: '', redirectTo: 'occurrences', pathMatch: 'full' },
 
           { path: 'departments', component: DepartmentsComponent },
           { path: 'employees', component: EmployeesComponent },
